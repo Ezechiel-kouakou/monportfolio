@@ -1,4 +1,4 @@
-name: Build and deploy PHP app to Azure Web App
+name: Deploy portfolio to srv-portfolio
 
 on:
   push:
@@ -6,46 +6,24 @@ on:
       - monportfolio
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install and Build
-        run: |
-          npm install
-          npm run build
-          # On copie tes fichiers PHP s'ils existent dans public/
-          [ -f public/config.php ] && cp public/config.php dist/ || true
-          [ -f public/traitement.php ] && cp public/traitement.php dist/ || true
-          [ -f public/api_proxy.php ] && cp public/api_proxy.php dist/ || true
-
-          [ -f config.php ] && cp config.php dist/ || true
-          [ -f traitement.php ] && cp traitement.php dist/ || true
-          [ -f api_proxy.php ] && cp api_proxy.php dist/ || true
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-dist
-          path: dist/
-
   deploy:
     runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v4
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v2
         with:
-          name: portfolio-dist
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
 
-      - name: "Deploy to Azure Web App"
-        uses: azure/webapps-deploy@v3
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
         with:
-          app-name: "monportfolio"
-          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          host: 100.123.136.24
+          username: ezechiel
+          key: ${{ secrets.SRV_PORTFOLIO_SSH_KEY }}
+          script: |
+            cd /var/www/portfolio
+            git pull origin monportfolio
+            npm install
+            npm run build

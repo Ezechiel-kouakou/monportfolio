@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-zinc-50 dark:bg-[#020617] pt-24 pb-20 px-6 transition-colors duration-500">
     <div class="max-w-4xl mx-auto space-y-12">
-      
+    
       <section class="bg-white dark:bg-white/5 p-8 rounded-3xl border border-zinc-200 dark:border-white/10 shadow-sm">
         <div class="flex justify-between items-center mb-6">
           <h2 class="text-xl font-bold dark:text-white uppercase tracking-tighter text-black">Informations Étudiant</h2>
