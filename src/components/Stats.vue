@@ -4,36 +4,18 @@ import { ref, onMounted } from "vue";
 const isVisible = ref(false);
 const sectionRef = ref(null);
 
-const stacks = [
+// Remplace la liste des stacks par les certifications obtenues.
+// Ajoute une entrée ici quand l'AZ-900 sera validée (la grille passera
+// automatiquement en 2 colonnes sur desktop).
+const certifications = [
   {
-    name: "Linux",
-    icon:  "https://img.icons8.com/external-those-icons-flat-those-icons/24/external-Linux-logos-and-brands-those-icons-flat-those-icons.png",
+    name: "Zero Trust Security Essentials",
+    issuer: "Cato Networks",
+    year: "2026", // ajuste si besoin
+    badge: "../assets/zero-trust-security-essentials_bagde_for_port.png", // ex: https://images.credly.com/.../image.png
+    verifyUrl: "https://certifications.catonetworks.com/certificates/55ejn2qqy2", // ex: https://www.credly.com/badges/xxxx
     dir: "from-left",
     delay: "delay-100",
-  },
-  {
-    name: "PHP",
-    icon: "https://cdn.simpleicons.org/php/777BB4",
-    dir: "from-top",
-    delay: "delay-300",
-  },
-  {
-    name: "HTML/CSS",
-    icon: "https://cdn.simpleicons.org/html5/E34F26",
-    dir: "from-bottom",
-    delay: "delay-500",
-  },
-  {
-    name: "Node.js",
-    icon: "https://cdn.simpleicons.org/nodedotjs/339933",
-    dir: "from-top",
-    delay: "delay-700",
-  },
-  {
-    name: "Windows",
-    icon: "https://img.icons8.com/color/48/windows-10.png",
-    dir: "from-right",
-    delay: "delay-900",
   },
 ];
 
@@ -52,61 +34,84 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="bg-white dark:bg-black w-full py-12 md:py-20 overflow-hidden transition-colors duration-500">
+  <section
+    id="certifications"
+    class="bg-white dark:bg-black w-full py-12 md:py-20 overflow-hidden transition-colors duration-500"
+  >
     <div class="max-w-7xl mx-auto px-6" ref="sectionRef">
+
+      <div class="mb-8 md:mb-10">
+        <span
+          class="section-label text-zinc-400 dark:text-white/40 text-[10px] md:text-[12px] transition-colors duration-500"
+        >
+          Certifications
+        </span>
+        <div class="h-[1px] w-12 bg-zinc-900 dark:bg-white mt-3 transition-colors"></div>
+      </div>
+
       <div
-        class="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-5 p-8 md:p-12 bg-zinc-50 dark:bg-[#080808] dark:border-white/5 rounded-lg md:rounded-xl shadow-xl dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] relative overflow-hidden transition-all duration-500"
+        class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-5 p-8 md:p-12 bg-zinc-50 dark:bg-[#080808] dark:border-white/5 rounded-lg md:rounded-xl shadow-xl dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] relative overflow-hidden transition-all duration-500"
       >
-        <div
-          v-for="stack in stacks"
-          :key="stack.name"
-          class="relative flex flex-col items-center justify-center"
+        <a
+          v-for="cert in certifications"
+          :key="cert.name"
+          :href="cert.verifyUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-5 group/card"
         >
           <div
-            class="transition-all duration-[1500ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
+            class="transition-all duration-[1500ms] ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-5 w-full"
             :class="[
-              stack.delay,
+              cert.delay,
               isVisible
                 ? 'translate-x-0 translate-y-0 opacity-100'
                 : 'opacity-0',
-              !isVisible && stack.dir === 'from-left'
+              !isVisible && cert.dir === 'from-left'
                 ? 'md:-translate-x-40 -translate-y-10'
                 : '',
-              !isVisible && stack.dir === 'from-right'
+              !isVisible && cert.dir === 'from-right'
                 ? 'md:translate-x-40 -translate-y-10'
                 : '',
-              !isVisible && stack.dir === 'from-top'
+              !isVisible && cert.dir === 'from-top'
                 ? '-translate-y-20 md:-translate-y-40'
                 : '',
-              !isVisible && stack.dir === 'from-bottom'
+              !isVisible && cert.dir === 'from-bottom'
                 ? 'translate-y-20 md:translate-y-40'
                 : '',
             ]"
           >
             <div
-              class="w-16 h-16 md:w-20 md:h-20 bg-white dark:bg-black rounded-2xl md:rounded-3xl flex items-center justify-center mb-4 md:mb-5 border border-zinc-200 dark:border-white/10 group hover:border-black dark:hover:border-blue-500 transition-all duration-500 shadow-sm dark:shadow-none"
+              class="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-white dark:bg-black rounded-2xl md:rounded-3xl flex items-center justify-center border border-zinc-200 dark:border-white/10 group-hover/card:border-black dark:group-hover/card:border-emerald-500 transition-all duration-500 shadow-sm dark:shadow-none overflow-hidden"
             >
               <img
-                :src="stack.icon"
-                :alt="stack.name"
-                class="w-8 h-8 md:w-10 md:h-10 group-hover:scale-110 transition-transform duration-300"
+                :src="cert.badge"
+                :alt="cert.issuer + ' - ' + cert.name"
+                class="w-10 h-10 md:w-12 md:h-12 object-contain group-hover/card:scale-110 transition-transform duration-300"
               />
             </div>
 
-            <div class="text-center">
-              <span class="stack-name text-[10px] md:text-[12px] text-zinc-900 dark:text-white transition-colors duration-500">
-                {{ stack.name }}
-              </span>
+            <div class="text-center sm:text-left">
+              <p class="stack-name text-[10px] md:text-[12px] text-zinc-400 dark:text-white/40 transition-colors duration-500 mb-1">
+                {{ cert.issuer }}
+              </p>
+              <h3 class="text-zinc-900 dark:text-white text-sm md:text-base font-bold leading-snug transition-colors group-hover/card:underline">
+                {{ cert.name }}
+              </h3>
+              <p class="text-zinc-500 dark:text-white/50 text-xs md:text-sm mt-1">
+                Certification obtenue · {{ cert.year }}
+              </p>
             </div>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.stack-name {
+.stack-name,
+.section-label {
   display: block;
   font-weight: 200;
   text-transform: uppercase;
@@ -115,7 +120,8 @@ onMounted(() => {
 }
 
 @media (min-width: 768px) {
-  .stack-name {
+  .stack-name,
+  .section-label {
     letter-spacing: 0.3em;
   }
 }
