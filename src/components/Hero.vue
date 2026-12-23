@@ -34,7 +34,7 @@ onMounted(() => {
   <div class="relative w-full min-h-screen">
     
     <Transition name="fade-overlay">
-      <div v-if="isAppLoading" class="fixed inset-0 z-[9999] bg-[#0f0f0f] flex flex-col justify-between items-center py-20 px-4 overflow-hidden touch-none">
+      <div v-if="isAppLoading" class="season-loader fixed inset-0 z-[9999] flex flex-col justify-between items-center py-20 px-4 overflow-hidden touch-none">
         
         <div class="mt-20 h-10 flex items-center justify-center pointer-events-none">
           <Transition name="slide-up" mode="out-in">
@@ -148,6 +148,30 @@ onMounted(() => {
 .fade-overlay-leave-to {
   opacity: 0;
 }
+.season-loader {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(139, 52, 59, 0.13), transparent 45%),
+    #101010;
+}
+
+.season-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(182,154,104,.65) 1px, transparent 1.5px);
+  background-size: 95px 95px, 145px 145px;
+  animation: winter-drift 18s linear infinite;
+}
+
+@keyframes winter-drift {
+  from { background-position: 0 0, 40px 30px; }
+  to { background-position: 0 190px, 40px 320px; }
+}
+
 
 /* Import Phosphor */
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css");
