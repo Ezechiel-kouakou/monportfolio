@@ -2,7 +2,7 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import maPhoto from "../assets/photo_ezechiel.jpeg";
-import christmasCorner from "../assets/christmas/christmas.PNG";
+import christmasCorner from "../assets/christmas.PNG";
 
 // États du loader
 const isVisible = ref(false);
