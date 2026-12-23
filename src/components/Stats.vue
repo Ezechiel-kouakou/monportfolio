@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
-
+import zeroTrustBadge from "../assets/zero-trust-security-essentials_bagde_for_port.png";
 const isVisible = ref(false);
 const sectionRef = ref(null);
 
@@ -12,7 +12,7 @@ const certifications = [
     name: "Zero Trust Security Essentials",
     issuer: "Cato Networks",
     year: "2026", // ajuste si besoin
-    badge: "../assets/zero-trust-security-essentials_bagde_for_port.png", // ex: https://images.credly.com/.../image.png
+    badge: zeroTrustBadge, // ex: https://images.credly.com/.../image.png
     verifyUrl: "https://certifications.catonetworks.com/certificates/55ejn2qqy2", // ex: https://www.credly.com/badges/xxxx
     dir: "from-left",
     delay: "delay-100",
