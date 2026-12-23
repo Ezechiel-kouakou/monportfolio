@@ -1,8 +1,6 @@
-
 <script setup>
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import maPhoto from "../assets/photo_ezechiel.jpeg";
-import christmasCorner from "../assets/christmas.PNG";
 
 // États du loader
 const isVisible = ref(false);
@@ -12,6 +10,20 @@ const currentText = ref("Welcome !");
 // Décorations actives jusqu'au 25 janvier 2027 inclus
 const festiveEnd = new Date(2027, 0, 26, 0, 0, 0);
 const isFestivePeriod = ref(new Date() < festiveEnd);
+
+// Flocons générés une seule fois (décoratif, pas besoin d'asset image)
+const snowflakes = ref(
+  isFestivePeriod.value
+    ? Array.from({ length: 26 }, (_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        size: 2 + Math.random() * 3,
+        duration: 9 + Math.random() * 8,
+        delay: Math.random() * 10,
+        drift: (Math.random() - 0.5) * 50,
+      }))
+    : []
+);
 
 // Gestion du scroll
 const previousBodyOverflow = ref("");
@@ -68,45 +80,25 @@ onBeforeUnmount(() => {
                py-20 px-4 overflow-hidden touch-none"
       >
 
-        <!-- DÉCORATIONS PHOTOGRAPHIQUES AUX QUATRE COINS -->
+        <!-- NEIGE (CSS pur, remplace les photos de guirlande) -->
         <div
           v-if="isFestivePeriod"
-          class="season-decorations"
+          class="snowfall"
           aria-hidden="true"
         >
-
-          <!-- Haut gauche -->
-          <img
-            :src="christmasCorner"
-            alt=""
-            draggable="false"
-            class="season-corner season-corner--top-left"
-          />
-
-          <!-- Haut droite -->
-          <img
-            :src="christmasCorner"
-            alt=""
-            draggable="false"
-            class="season-corner season-corner--top-right"
-          />
-
-          <!-- Bas gauche -->
-          <img
-            :src="christmasCorner"
-            alt=""
-            draggable="false"
-            class="season-corner season-corner--bottom-left"
-          />
-
-          <!-- Bas droite -->
-          <img
-            :src="christmasCorner"
-            alt=""
-            draggable="false"
-            class="season-corner season-corner--bottom-right"
-          />
-
+          <span
+            v-for="flake in snowflakes"
+            :key="flake.id"
+            class="snowflake"
+            :style="{
+              left: flake.left + '%',
+              width: flake.size + 'px',
+              height: flake.size + 'px',
+              '--duration': flake.duration + 's',
+              '--delay': flake.delay + 's',
+              '--drift': flake.drift + 'px',
+            }"
+          ></span>
         </div>
 
         <!-- MESSAGE DE BIENVENUE -->
@@ -126,15 +118,10 @@ onBeforeUnmount(() => {
           </Transition>
         </div>
 
-        <!-- ICÔNE DE CHARGEMENT -->
-        <div
-          class="loader-content flex items-center justify-center
-                 h-[72px] w-20 bg-white rounded-xl
-                 overflow-hidden relative shadow-lg"
-        >
+        <!-- ANNEAU DE CHARGEMENT -->
+        <div class="loader-content loader-icon">
           <i
-            class="ph ph-arrows-clockwise text-black
-                   text-5xl md:text-6xl animate-sync-spin"
+            class="ph ph-arrows-clockwise animate-sync-spin"
           ></i>
         </div>
 
@@ -152,7 +139,10 @@ onBeforeUnmount(() => {
             </span>
           </h2>
 
-          <div class="h-[1px] w-7 bg-white/80"></div>
+          <div
+            class="h-[1px] w-7"
+            :class="isFestivePeriod ? 'bg-[#C9A14A]' : 'bg-white/80'"
+          ></div>
         </div>
 
       </div>
@@ -311,19 +301,19 @@ onBeforeUnmount(() => {
 <style scoped>
 
 /* =========================================
-   LOADER : FOND NOIR
+   LOADER : FOND
 ========================================= */
 
 .season-loader {
   position: fixed;
-  background: #101010;
+  background: radial-gradient(ellipse at 50% 30%, #141a16 0%, #0a0d0b 70%);
 }
 
 /* =========================================
-   DÉCORATIONS DE NOËL
+   NEIGE
 ========================================= */
 
-.season-decorations {
+.snowfall {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -331,57 +321,58 @@ onBeforeUnmount(() => {
   z-index: 1;
 }
 
-.season-corner {
+.snowflake {
   position: absolute;
-  display: block;
-
-  width: clamp(150px, 27vw, 380px);
-  height: auto;
-
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-
-  opacity: 0.97;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.25));
+  top: -10px;
+  border-radius: 50%;
+  background: rgba(245, 243, 238, 0.85);
+  box-shadow: 0 0 6px rgba(245, 243, 238, 0.35);
+  animation: snow-fall var(--duration) linear var(--delay) infinite;
 }
 
-/* HAUT GAUCHE */
-.season-corner--top-left {
-  top: -8px;
-  left: -8px;
+@keyframes snow-fall {
+  0% {
+    transform: translate(0, -10px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--drift), 110vh);
+    opacity: 0;
+  }
 }
 
-/* HAUT DROITE */
-.season-corner--top-right {
-  top: -8px;
-  right: -8px;
-  transform: scaleX(-1);
-}
-
-/* BAS GAUCHE */
-.season-corner--bottom-left {
-  bottom: -8px;
-  left: -8px;
-  transform: scaleY(-1);
-}
-
-/* BAS DROITE */
-.season-corner--bottom-right {
-  bottom: -8px;
-  right: -8px;
-  transform: scale(-1, -1);
-}
-
-/* Le contenu central passe devant les images */
+/* Le contenu central passe devant la neige */
 .loader-content {
   position: relative;
   z-index: 10;
 }
 
 /* =========================================
-   ICÔNE DE CHARGEMENT
+   ANNEAU DE CHARGEMENT
 ========================================= */
+
+.loader-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  background: rgba(245, 243, 238, 0.04);
+  border: 1px solid rgba(201, 161, 74, 0.5);
+  box-shadow: 0 0 24px rgba(201, 161, 74, 0.22);
+}
+
+.loader-icon i {
+  color: #c9a14a;
+  font-size: 1.9rem;
+}
 
 .animate-sync-spin {
   display: inline-block;
@@ -392,7 +383,6 @@ onBeforeUnmount(() => {
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }
@@ -430,34 +420,16 @@ onBeforeUnmount(() => {
 }
 
 /* =========================================
-   RESPONSIVE MOBILE
-========================================= */
-
-@media (max-width: 640px) {
-
-  .season-corner {
-    width: clamp(125px, 39vw, 205px);
-    opacity: 0.93;
-  }
-
-  .season-corner--top-left,
-  .season-corner--top-right {
-    top: 0;
-  }
-
-  .season-corner--bottom-left,
-  .season-corner--bottom-right {
-    bottom: 0;
-  }
-}
-
-/* =========================================
    ACCESSIBILITÉ
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  .snowflake,
   .animate-sync-spin {
     animation: none !important;
+  }
+  .snowflake {
+    display: none;
   }
 }
 
@@ -466,7 +438,6 @@ onBeforeUnmount(() => {
 ========================================= */
 
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css");
-
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css");
 
 </style>
