@@ -1,19 +1,19 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import zeroTrustBadge from "../assets/zero-trust-security-essentials_bagde_for_port.png";
+
 const isVisible = ref(false);
 const sectionRef = ref(null);
 
 // Remplace la liste des stacks par les certifications obtenues.
-// Ajoute une entrée ici quand l'AZ-900 sera validée (la grille passera
-// automatiquement en 2 colonnes sur desktop).
+// Ajoute une entrée ici quand l'AZ-900 sera validée.
 const certifications = [
   {
     name: "Zero Trust Security Essentials",
     issuer: "Cato Networks",
-    year: "2026", // ajuste si besoin
-    badge: zeroTrustBadge, // ex: https://images.credly.com/.../image.png
-    verifyUrl: "https://certifications.catonetworks.com/certificates/55ejn2qqy2", // ex: https://www.credly.com/badges/xxxx
+    year: "2026",
+    badge: zeroTrustBadge,
+    verifyUrl: "https://certifications.catonetworks.com/certificates/55ejn2qqy2",
     dir: "from-left",
     delay: "delay-100",
   },
@@ -49,19 +49,21 @@ onMounted(() => {
         <div class="h-[1px] w-12 bg-zinc-900 dark:bg-white mt-3 transition-colors"></div>
       </div>
 
-      <div
-        class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-5 p-8 md:p-12 bg-zinc-50 dark:bg-[#080808] dark:border-white/5 rounded-lg md:rounded-xl shadow-xl dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] relative overflow-hidden transition-all duration-500"
-      >
+      <!-- flex-wrap au lieu d'une grille figée : chaque carte garde sa largeur -->
+      <div class="flex flex-wrap gap-6 md:gap-5">
         <a
           v-for="cert in certifications"
           :key="cert.name"
           :href="cert.verifyUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="relative flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-5 group/card"
+          class="group/card w-full md:w-auto md:max-w-sm"
         >
           <div
-            class="transition-all duration-[1500ms] ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-5 w-full"
+            class="transition-all duration-[1500ms] ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-5 w-full
+                   p-6 md:p-7 bg-zinc-50 dark:bg-[#080808] dark:border-white/5
+                   rounded-xl shadow-xl dark:shadow-[0_0_50px_rgba(0,0,0,0.5)]
+                   group-hover/card:border-black dark:group-hover/card:border-emerald-500 border border-transparent"
             :class="[
               cert.delay,
               isVisible
@@ -82,7 +84,7 @@ onMounted(() => {
             ]"
           >
             <div
-              class="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-white dark:bg-black rounded-2xl md:rounded-3xl flex items-center justify-center border border-zinc-200 dark:border-white/10 group-hover/card:border-black dark:group-hover/card:border-emerald-500 transition-all duration-500 shadow-sm dark:shadow-none overflow-hidden"
+              class="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-white dark:bg-black rounded-2xl md:rounded-3xl flex items-center justify-center border border-zinc-200 dark:border-white/10 transition-all duration-500 shadow-sm dark:shadow-none overflow-hidden"
             >
               <img
                 :src="cert.badge"
