@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import zeroTrustBadge from "../assets/zero-trust-security-essentials_bagde_for_port.png";
+import az900Badge from "../assets/AZ900.png";
 
 const isVisible = ref(false);
 const sectionRef = ref(null);
@@ -16,6 +17,15 @@ const certifications = [
     verifyUrl: "https://certifications.catonetworks.com/certificates/55ejn2qqy2",
     dir: "from-left",
     delay: "delay-100",
+  },
+  {
+    name: "Microsoft Azure Fundamentals",
+    issuer: "Microsoft",
+    year: "2026",
+    badge: az900Badge,
+    verifyUrl: "https://learn.microsoft.com/api/credentials/share/fr-fr/KouakouKOUAKOU-3162/4C01836D35612510?sharingId=F75F806BD34CA4CA",
+    dir: "from-right",
+    delay: "delay-300",
   },
 ];
 
