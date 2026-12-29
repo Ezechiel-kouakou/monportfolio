@@ -10,6 +10,15 @@ const sectionRef = ref(null);
 // Ajoute une entrée ici quand l'AZ-900 sera validée.
 const certifications = [
   {
+    name: "Microsoft Certified : Azure Fundamentals (AZ-900)",
+    issuer: "Microsoft",
+    year: "2026",
+    badge: az900Badge,
+    verifyUrl: "https://learn.microsoft.com/api/credentials/share/fr-fr/KouakouKOUAKOU-3162/4C01836D35612510?sharingId=F75F806BD34CA4CA",
+    dir: "from-right",
+    delay: "delay-300",
+  },
+    {
     name: "Zero Trust Security Essentials",
     issuer: "Cato Networks",
     year: "2026",
@@ -17,15 +26,6 @@ const certifications = [
     verifyUrl: "https://certifications.catonetworks.com/certificates/55ejn2qqy2",
     dir: "from-left",
     delay: "delay-100",
-  },
-  {
-    name: "Microsoft Azure Fundamentals",
-    issuer: "Microsoft",
-    year: "2026",
-    badge: az900Badge,
-    verifyUrl: "https://learn.microsoft.com/api/credentials/share/fr-fr/KouakouKOUAKOU-3162/4C01836D35612510?sharingId=F75F806BD34CA4CA",
-    dir: "from-right",
-    delay: "delay-300",
   },
 ];
 
